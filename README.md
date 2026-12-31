@@ -1,4 +1,4 @@
-# Volta
+# Street Food Web
 
 A scroll-driven site for a pasta house: six plates, each with its own colour and story, served on one turning board. Rebuilt from a screen recording of the design; the plates, ingredients and dining-room photograph were cut out of that recording.
 
