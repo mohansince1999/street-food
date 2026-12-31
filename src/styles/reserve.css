@@ -1,0 +1,116 @@
+/* Prenota: the booking card and the practical details. */
+
+.reserve {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 120px);
+  align-items: start;
+  padding: clamp(80px, 11vw, 200px) var(--pad) clamp(70px, 10vw, 180px);
+  background: var(--cream);
+}
+.reserve__card {
+  display: grid;
+  gap: clamp(14px, 1.6vw, 26px);
+  padding: clamp(24px, 3.4vw, 60px);
+  border-radius: clamp(18px, 1.8vw, 30px);
+  background: #fff;
+  box-shadow:
+    0 2px 6px rgba(60, 40, 10, 0.05),
+    0 30px 80px rgba(60, 40, 10, 0.09);
+}
+.reserve__card .display {
+  font-size: clamp(46px, 5.6vw, 110px);
+  color: #2a2012;
+}
+.field {
+  display: grid;
+  gap: 4px;
+}
+.field span,
+.reserve__info h3 {
+  font: 700 clamp(9.5px, 0.74vw, 11.5px) / 1 var(--mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(42, 28, 6, 0.6);
+}
+.field input,
+.field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1.5px solid rgba(42, 28, 6, 0.18);
+  border-radius: 0;
+  background: transparent;
+  font: 500 16px / 1.3 var(--serif);
+  transition: border-color 0.3s;
+}
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-bottom-color: var(--blue);
+}
+.field.is-missing input {
+  border-bottom-color: #cf3f1c;
+}
+.field-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(14px, 2vw, 30px);
+}
+.field--half {
+  max-width: 52%;
+}
+.reserve__card .btn {
+  justify-self: start;
+  margin-top: 6px;
+}
+.reserve__note {
+  min-height: 1.5em;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--blue);
+}
+.reserve__note.is-error {
+  color: #cf3f1c;
+}
+
+.reserve__info {
+  display: grid;
+  gap: clamp(26px, 3vw, 54px);
+  padding-top: clamp(0px, 2vw, 40px);
+  font-size: clamp(15px, 1.2vw, 19px);
+  font-weight: 500;
+}
+.reserve__info h3 {
+  margin-bottom: 1em;
+}
+.reserve__info a:hover {
+  color: var(--blue);
+}
+.hours > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.62em 0;
+  border-bottom: 1px solid rgba(42, 28, 6, 0.12);
+}
+.hours dt {
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .reserve {
+    grid-template-columns: 1fr;
+  }
+  .reserve__card .display {
+    font-size: clamp(46px, 14vw, 96px);
+  }
+  .field--half {
+    max-width: none;
+  }
+  .reserve__card .btn {
+    justify-self: stretch;
+    min-height: 52px;
+  }
+}

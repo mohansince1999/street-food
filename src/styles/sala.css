@@ -1,0 +1,87 @@
+/* La sala: the dining-room photograph, a large title, and the pass where plates slide by. */
+
+.sala {
+  position: relative;
+  background: #17100a;
+  color: var(--paper);
+  overflow: hidden;
+}
+.sala__photo {
+  position: absolute;
+  inset: 0 0 clamp(60px, 9vw, 150px) 0;
+  background: url('/img/sala.webp') center / cover;
+  will-change: transform;
+}
+.sala__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(18, 11, 6, 0.82), rgba(18, 11, 6, 0.42) 48%, rgba(18, 11, 6, 0.1) 80%),
+    linear-gradient(0deg, rgba(18, 11, 6, 0.7), transparent 40%);
+}
+.sala__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding: clamp(110px, 20svh, 220px) var(--pad) clamp(40px, 6vw, 100px);
+}
+.sala__title {
+  margin-top: 0.14em;
+  font-size: clamp(58px, 10.4vw, 210px);
+}
+.sala__script {
+  margin-top: -0.06em;
+  font: italic 600 clamp(40px, 5.6vw, 110px) / 1.1 var(--serif);
+  opacity: 0.3;
+}
+.sala .lede {
+  margin-top: clamp(18px, 2.4vw, 44px);
+}
+.sala__labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: clamp(30px, 5vw, 90px);
+  font: 700 clamp(9.5px, 0.78vw, 12px) / 1 var(--mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* the pass: a cream rail the plates travel along */
+.pass {
+  position: relative;
+  height: clamp(60px, 9vw, 150px);
+  background: var(--cream);
+}
+.pass__track {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  display: flex;
+  gap: clamp(14px, 2.4vw, 44px);
+  will-change: transform;
+}
+.pass__track img {
+  flex: none;
+  width: clamp(120px, 15vw, 270px);
+  max-width: none;
+  margin-top: clamp(-112px, -6.3vw, -50px);
+}
+
+@media (max-width: 860px) {
+  .sala__photo {
+    background-position: 62% center;
+  }
+  .sala__inner {
+    padding-top: 120px;
+  }
+  .sala__title {
+    font-size: clamp(58px, 18.5vw, 130px);
+  }
+  .sala__script {
+    font-size: clamp(36px, 10.5vw, 70px);
+  }
+}

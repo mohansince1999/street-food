@@ -1,0 +1,147 @@
+/* La collezione: an intro on cream, then six full-screen panels that stack over one another. */
+
+.collection__intro {
+  padding: clamp(80px, 11vw, 200px) var(--pad) clamp(40px, 5vw, 90px);
+  background: var(--cream);
+}
+.collection__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 5vw;
+  margin-top: clamp(20px, 3vw, 54px);
+}
+.display--blue {
+  color: var(--blue);
+}
+/* cream letters lifted off cream paper by a soft shadow */
+.display--ghost {
+  color: var(--cream);
+  text-shadow:
+    0 0.012em 0 #e4dcc4,
+    0 0.03em 0 #d9d0b6,
+    0 0.06em 0.12em rgba(60, 40, 10, 0.28);
+}
+.collection__head .lede {
+  padding-bottom: 0.6em;
+}
+
+.panel {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  min-height: 100svh;
+  padding: clamp(70px, 9svh, 120px) var(--pad) clamp(30px, 5svh, 70px);
+  background: radial-gradient(circle at 30% 50%, var(--p-glow), var(--p-bg) 70%);
+  color: var(--p-ink);
+  overflow: hidden;
+  box-shadow: 0 -30px 60px rgba(0, 0, 0, 0.18);
+}
+.panel__ghost {
+  position: absolute;
+  right: -2vw;
+  bottom: -0.2em;
+  font: 400 clamp(120px, 27vw, 560px) / 0.8 var(--display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--p-ink) 26%, transparent);
+  pointer-events: none;
+}
+.panel__media {
+  position: relative;
+  width: min(54vw, 92svh);
+  margin-left: calc(var(--pad) * -1.6);
+}
+.panel__plate {
+  width: 100%;
+  will-change: transform;
+}
+.panel__float {
+  position: absolute;
+  max-width: none;
+  will-change: transform;
+}
+.panel__float--a {
+  left: 9%;
+  top: -12%;
+  width: 21%;
+}
+.panel__float--b {
+  right: -2%;
+  bottom: -4%;
+  width: 17%;
+}
+.panel__text {
+  position: relative;
+  padding-left: clamp(0px, 2vw, 40px);
+}
+.panel__label {
+  font: 700 clamp(9.5px, 0.78vw, 12px) / 1.5 var(--mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.panel__name {
+  margin-top: 0.14em;
+  font: 400 clamp(56px, 8.6vw, 170px) / 0.95 var(--display);
+  text-transform: uppercase;
+  color: var(--p-word);
+  text-shadow: 0 0.03em 0.1em rgba(0, 0, 0, 0.22);
+}
+.panel__dish {
+  margin-top: 0.5em;
+  font: italic 600 clamp(17px, 1.6vw, 28px) / 1.2 var(--serif);
+}
+.panel__desc {
+  margin-top: 0.9em;
+  max-width: 32em;
+  font-size: clamp(14.5px, 1.12vw, 18px);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.panel__buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: clamp(16px, 1.8vw, 30px);
+}
+.panel__price {
+  margin-right: 6px;
+  font: 400 clamp(30px, 2.9vw, 52px) / 1 var(--display);
+}
+
+@media (max-width: 860px) {
+  .collection__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+  .display {
+    font-size: clamp(54px, 17vw, 130px);
+  }
+  .panel {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 4svh;
+    padding: 72px var(--pad) 34px;
+  }
+  .panel__media {
+    width: min(82vw, 46svh);
+    margin: 0 auto;
+  }
+  .panel__text {
+    padding-left: 0;
+  }
+  .panel__name {
+    font-size: clamp(52px, 17vw, 110px);
+  }
+  .panel__ghost {
+    font-size: 48vw;
+    bottom: auto;
+    top: 8svh;
+  }
+}
