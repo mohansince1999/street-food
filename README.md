@@ -1,5 +1,7 @@
 # Street Food Web
 
+**Live:** https://mohansince1999.github.io/street-food/
+
 A scroll-driven site for a pasta house: six plates, each with its own colour and story, served on one turning board. Rebuilt from a screen recording of the design; the plates, ingredients and dining-room photograph were cut out of that recording.
 
 ## Run it
@@ -19,6 +21,10 @@ npm run preview   # serve the build locally
 ```
 
 The build uses relative paths, so `dist/` can be hosted from any folder.
+
+```bash
+npm run deploy    # build, then publish dist/ to the gh-pages branch (the live site)
+```
 
 ## What is on the page
 
